@@ -1,0 +1,106 @@
+package application;
+import accounts.BankAccount;
+import accounts.CheckingAccount;
+import accounts.PremiumBankAccount;
+import accounts.SavingsAccount;
+import accounts.SavingsAccountPrint;
+import customers.CustomerDetails;
+import services.CreditCardPayment;
+import services.LightBillPayment;
+import services.PaymentServiceInterface;
+import utilities.BankUtils;
+
+public class BankSystem {
+
+	public static void main(String[] args) {
+		
+		BankAccount simpleBankObject = new BankAccount();
+		
+		simpleBankObject.accountNumber = "123456789";
+		simpleBankObject.balance = 1000;
+		simpleBankObject.accountHolderName = "LazyCoffeeTutorials";
+		
+		simpleBankObject.deposit(1000); 
+		simpleBankObject.checkBalance(); 
+		
+		simpleBankObject.withdraw(750);  
+		simpleBankObject.checkBalance();
+		
+		System.out.println("Bank Name: " + BankAccount.getBankName());
+		
+		System.out.println("---------- CHAPTER - METHOD OVERLOADING -----------");
+		simpleBankObject.deposit(100.0);  // Simple deposit
+	    simpleBankObject.deposit(200.0, "Savings");  // Deposit with a message
+	    simpleBankObject.deposit("CHK123456", 500.0);  // Deposit via check
+	    simpleBankObject.checkBalance();
+	    
+	    System.out.println("---------- CHAPTER - CONSTRUCTORS -----------");
+        BankAccount defaultAccount = new BankAccount();
+        defaultAccount.checkBalance(); // Should show default values
+
+        BankAccount customAccount = new BankAccount("LazyCoffee", "24", 1500);
+        customAccount.checkBalance(); // Should show initialized values
+
+        BankAccount simpleAccount = new BankAccount("SimpleUser");
+        simpleAccount.checkBalance(); // Should show default balance and account number
+        
+        // Inheritance
+        System.out.println("---------- CHAPTER - INHERITANCE -----------");
+        SavingsAccount savingsAccount = new SavingsAccount("LazyCoffee SavingsAccount", "789456", 2000.0, 5.0);
+        savingsAccount.checkBalance();
+        savingsAccount.applyInterest();  // Apply interest and check balance again
+        savingsAccount.checkBalance();
+        
+        CheckingAccount checkingAccount = new CheckingAccount("LazyCoffee CheckingAccount", "654321", 1000.0, 500.0);
+        checkingAccount.checkBalance();
+        checkingAccount.withdraw(1200);  // Withdraw within overdraft limit
+        checkingAccount.checkBalance();
+        checkingAccount.withdraw(500);  // Exceed overdraft limit
+        checkingAccount.checkBalance();
+        
+        SavingsAccountPrint printableSavingsAccount = new SavingsAccountPrint("LazyCoffee Print Savings","555888",3000.0,4.5,25.0);
+        printableSavingsAccount.checkBalance();
+        printableSavingsAccount.applyInterest();
+        printableSavingsAccount.checkBalance();
+        printableSavingsAccount.printSavingsAccount();
+
+        System.out.println("---------- CHAPTER - FINAL CLASS AND FINAL METHODS -----------");
+        // Final Class: PremiumBankAccount
+        PremiumBankAccount premiumAccount = new PremiumBankAccount("RichUser", "987654", 10000.0);
+        premiumAccount.deposit(2000);
+        premiumAccount.printStatement(); // Final method from PremiumBankAccount class
+        premiumAccount.withdraw(5000);
+        premiumAccount.printStatement();
+        
+        //calling final method from BankAcccount class
+        simpleBankObject.printAccountDetails();
+        customAccount.printAccountDetails();
+        savingsAccount.printAccountDetails();
+        checkingAccount.printAccountDetails();
+        
+        
+        System.out.println("---------- CHAPTER - PACKAGES -----------");
+        CustomerDetails firstCustomer = new CustomerDetails("lazyCoffeePack", "India", "LazycoffeeNominee");
+        System.out.println(firstCustomer.toString());
+        
+        BankUtils bankUtil = new BankUtils();
+        bankUtil.printAccountSummary(simpleBankObject);
+        bankUtil.printAccountSummary(customAccount);
+        bankUtil.printAccountSummary(savingsAccount);
+        bankUtil.printAccountSummary(checkingAccount);
+        
+        
+        System.out.println("---------- CHAPTER - INTERFACES -----------");
+        PaymentServiceInterface paymentOne = new CreditCardPayment();
+        paymentOne.processPayment(900);
+        
+        PaymentServiceInterface paymentTwo = new LightBillPayment();
+        paymentTwo.processPayment(500);
+        
+        
+        System.out.println("---------- CHAPTER - ABSTRACT CLASS -----------");
+
+		
+	}
+
+}

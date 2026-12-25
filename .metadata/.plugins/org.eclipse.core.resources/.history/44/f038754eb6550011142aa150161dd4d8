@@ -1,0 +1,34 @@
+import java.util.HashSet;
+
+public class Ch34_SetInterfaces_Hashset_Treeset {
+
+	public static void main(String[] args) {
+
+	}
+	
+	 public static void hashSetExample() {
+	        // Creating a HashSet of cities
+	        HashSet<String> cities = new HashSet<>();
+
+	        // Adding elements to the HashSet
+	        cities.add("New York");
+	        cities.add("Los Angeles");
+	        cities.add("Chicago");
+	        cities.add("New York");  // Duplicate, will be ignored
+
+	        // Displaying elements (order is not guaranteed)
+	        System.out.println("HashSet - Cities: " + cities);  // Output order may vary
+
+	        // Checking if an element exists
+	        System.out.println("HashSet - Contains Los Angeles? " + cities.contains("Los Angeles"));
+
+	        // Removing an element
+	        cities.remove("Chicago");
+	        System.out.println("HashSet - After removal: " + cities);
+
+	        // Size of the HashSet
+	        System.out.println("HashSet - Number of cities: " + cities.size());
+	    }
+
+
+}

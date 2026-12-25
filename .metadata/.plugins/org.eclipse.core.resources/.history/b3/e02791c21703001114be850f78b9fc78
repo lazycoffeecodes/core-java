@@ -1,0 +1,20 @@
+
+public class BankSystem {
+
+	public static void main(String[] args) {
+		
+		BankAccount simpleBankObject = new BankAccount();
+		
+		simpleBankObject.accountNumber = "123456789";
+		simpleBankObject.balance = 1000;
+		simpleBankObject.accountHolderName = "LazyCoffeeTutorials";
+		
+		simpleBankObject.deposit(1000); 
+		simpleBankObject.checkBalance(); 
+		
+		simpleBankObject.withdraw(750);  
+		simpleBankObject.checkBalance();
+		
+	}
+
+}

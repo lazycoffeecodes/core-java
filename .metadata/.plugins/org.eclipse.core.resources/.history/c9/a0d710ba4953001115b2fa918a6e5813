@@ -1,0 +1,10 @@
+package sectionstrings;
+
+public class Ch28_Strings_In_Java {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

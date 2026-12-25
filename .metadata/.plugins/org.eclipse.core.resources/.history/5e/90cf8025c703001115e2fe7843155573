@@ -1,0 +1,28 @@
+
+public class BankSystem {
+
+	public static void main(String[] args) {
+		
+		BankAccount simpleBankObject = new BankAccount();
+		
+		simpleBankObject.accountNumber = "123456789";
+		simpleBankObject.balance = 1000;
+		simpleBankObject.accountHolderName = "LazyCoffeeTutorials";
+		
+		simpleBankObject.deposit(1000); 
+		simpleBankObject.checkBalance(); 
+		
+		simpleBankObject.withdraw(750);  
+		simpleBankObject.checkBalance();
+		
+		System.out.println("Bank Name: " + BankAccount.getBankName());
+		
+		System.out.println("---------- CHAPTER - METHOD OVERLOADING ----------- ");
+		simpleBankObject.deposit(100.0);  // Simple deposit
+	    simpleBankObject.deposit(200.0, "Savings");  // Deposit with a message
+	    simpleBankObject.deposit("CHK123456", 500.0);  // Deposit via check
+	    simpleBankObject.checkBalance();
+		
+	}
+
+}

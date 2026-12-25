@@ -1,0 +1,9 @@
+package utilities;
+
+import java.util.ArrayList;
+
+public class BankTransactionHistory {
+	
+	 private ArrayList<Double> transactionAmounts; 
+
+}

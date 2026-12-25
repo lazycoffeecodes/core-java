@@ -1,0 +1,10 @@
+package sectionstrings;
+
+public class Ch31_StringConversion_StringEncoding {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

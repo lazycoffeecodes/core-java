@@ -1,0 +1,56 @@
+package sectionstrings;
+
+public class Ch31_StringConversion_StringEncoding {
+
+	public static void main(String[] args) {
+		
+		// 1. String Conversion: Converting Strings to Numbers
+        System.out.println("---- String Conversion: Strings to Numbers ----");
+        String amountString = "1000.50";
+        double amount = Double.parseDouble(amountString); // Convert string to double
+
+        String accountNumberString = "12345";
+        int accountNumber = Integer.parseInt(accountNumberString); // Convert string to int
+
+        System.out.println("Amount: " + amount); // Output: 1000.5
+        System.out.println("Account Number: " + accountNumber); // Output: 12345
+
+        // 2. String Conversion: Converting Numbers to Strings
+        System.out.println("\n---- String Conversion: Numbers to Strings ----");
+        double balance = 5000.75;
+        String balanceString = Double.toString(balance); // Convert double to string
+
+        int transactions = 15;
+        String transactionsString = Integer.toString(transactions); // Convert int to string
+
+        System.out.println("Balance: " + balanceString); // Output: 5000.75
+        System.out.println("Number of Transactions: " + transactionsString); // Output: 15
+        
+     // 3. String Conversion: Converting Strings to Dates
+        System.out.println("\n---- String Conversion: Strings to Dates ----");
+        String dateString = "2024-09-01";
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+
+        try {
+            Date date = formatter.parse(dateString); // Convert string to Date
+            System.out.println("Date: " + date); // Output: Sun Sep 01 00:00:00 UTC 2024
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+
+        
+
+	// 4. String Conversion: Converting Dates to Strings
+        System.out.println("\n---- String Conversion: Dates to Strings ----");
+        Date currentDate = new Date(); // Get current date
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
+
+        String formattedDateString = dateFormatter.format(currentDate); // Convert Date to string
+        System.out.println("Formatted Date: " + formattedDateString); // Output example: 26-09-2024
+
+
+
+
+	}
+
+}

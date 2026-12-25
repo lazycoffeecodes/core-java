@@ -1,0 +1,21 @@
+package sectionstrings;
+
+public class Ch31_StringConversion_StringEncoding {
+
+	public static void main(String[] args) {
+		
+		// 1. String Conversion: Converting Strings to Numbers
+        System.out.println("---- String Conversion: Strings to Numbers ----");
+        String amountString = "1000.50";
+        double amount = Double.parseDouble(amountString); // Convert string to double
+
+        String accountNumberString = "12345";
+        int accountNumber = Integer.parseInt(accountNumberString); // Convert string to int
+
+        System.out.println("Amount: " + amount); // Output: 1000.5
+        System.out.println("Account Number: " + accountNumber); // Output: 12345
+
+
+	}
+
+}

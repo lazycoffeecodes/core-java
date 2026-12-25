@@ -1,0 +1,68 @@
+import blueprints.BankAccount;
+import blueprints.CheckingAccount;
+import blueprints.SavingsAccount;
+import blueprints.SavingsAccountPrint;
+
+public class BankSystem {
+
+	public static void main(String[] args) {
+		
+		BankAccount simpleBankObject = new BankAccount();
+		
+		simpleBankObject.accountNumber = "123456789";
+		simpleBankObject.balance = 1000;
+		simpleBankObject.accountHolderName = "LazyCoffeeTutorials";
+		
+		simpleBankObject.deposit(1000); 
+		simpleBankObject.checkBalance(); 
+		
+		simpleBankObject.withdraw(750);  
+		simpleBankObject.checkBalance();
+		
+		System.out.println("Bank Name: " + BankAccount.getBankName());
+		
+		System.out.println("---------- CHAPTER - METHOD OVERLOADING -----------");
+		simpleBankObject.deposit(100.0);  // Simple deposit
+	    simpleBankObject.deposit(200.0, "Savings");  // Deposit with a message
+	    simpleBankObject.deposit("CHK123456", 500.0);  // Deposit via check
+	    simpleBankObject.checkBalance();
+	    
+	    System.out.println("---------- CHAPTER - CONSTRUCTORS -----------");
+        BankAccount defaultAccount = new BankAccount();
+        defaultAccount.checkBalance(); // Should show default values
+
+        BankAccount customAccount = new BankAccount("LazyCoffee", "24", 1500);
+        customAccount.checkBalance(); // Should show initialized values
+
+        BankAccount simpleAccount = new BankAccount("SimpleUser");
+        simpleAccount.checkBalance(); // Should show default balance and account number
+        
+        // Inheritance
+        System.out.println("---------- CHAPTER - INHERITANCE -----------");
+        SavingsAccount savingsAccount = new SavingsAccount("LazyCoffee SavingsAccount", "789456", 2000.0, 5.0);
+        savingsAccount.checkBalance();
+        savingsAccount.applyInterest();  // Apply interest and check balance again
+        savingsAccount.checkBalance();
+        
+        CheckingAccount checkingAccount = new CheckingAccount("LazyCoffee CheckingAccount", "654321", 1000.0, 500.0);
+        checkingAccount.checkBalance();
+        checkingAccount.withdraw(1200);  // Withdraw within overdraft limit
+        checkingAccount.checkBalance();
+        checkingAccount.withdraw(500);  // Exceed overdraft limit
+        checkingAccount.checkBalance();
+        
+        SavingsAccountPrint printableSavingsAccount = new SavingsAccountPrint("LazyCoffee Print Savings","555888",3000.0,4.5,25.0);
+
+        // Using inherited methods
+        printableSavingsAccount.checkBalance();
+        printableSavingsAccount.applyInterest();
+        printableSavingsAccount.checkBalance();
+
+        // Using child-specific method
+        printableSavingsAccount.printSavingsAccount();
+
+
+		
+	}
+
+}

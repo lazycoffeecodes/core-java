@@ -1,0 +1,16 @@
+package sectionstrings;
+
+public class Ch29_Basic_String_Functions {
+
+	public static void main(String[] args) {
+		
+		System.out.println("---- String Length Example ----");
+        String accountNumber = "SA12345";
+        int length = accountNumber.length();
+        System.out.println("Account Number Length: " + length);  // Output: 7
+
+		
+
+	}
+
+}

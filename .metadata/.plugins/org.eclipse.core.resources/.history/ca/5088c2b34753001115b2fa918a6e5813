@@ -1,0 +1,14 @@
+
+public class Ch28_Strings_In_Java {
+	
+	 System.out.println("---- String Immutability Example ----");
+     String greeting = "Hello";
+     System.out.println("Original String: " + greeting); // Output: Hello
+
+     String updatedGreeting = greeting.concat(", World!"); // Creates a new string
+     System.out.println("Updated String: " + updatedGreeting); // Output: Hello, World!
+     System.out.println("Original String remains unchanged: " + greeting); // Output: Hello
+
+
+
+}

@@ -1,0 +1,25 @@
+package sectionstrings;
+
+public class Ch28_Strings_In_Java {
+
+	public static void main(String[] args) {
+		System.out.println("---- String Immutability Example ----");
+        String greeting = "Hello";
+        System.out.println("Original String: " + greeting); // Output: Hello
+        
+        String updatedGreeting = greeting.concat(", World!"); // Creates a new string
+        System.out.println("Updated String: " + updatedGreeting); // Output: Hello, World!
+        System.out.println("Original String remains unchanged: " + greeting); // Output: Hello
+
+        System.out.println("\\n---- String Pool Example ----");
+        String branch1 = "Main Branch";
+        String branch2 = "Main Branch";  // Points to the same object in string pool
+        String branch3 = new String("Main Branch");  // Creates a new object in heap
+
+        System.out.println("branch1 == branch2: " + (branch1 == branch2));  // true (same reference in pool)
+        System.out.println("branch1 == branch3: " + (branch1 == branch3));  // false (different objects)
+
+
+	}
+
+}

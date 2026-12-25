@@ -1,0 +1,20 @@
+
+public class Ch12_Arrays_in_Java {
+
+	public static void main(String[] args) {
+		
+		// <==== Single-Dimensional Array ====>
+		System.out.println("Single-Dimensional Array:");
+		
+		
+		// <==== Two-Dimensional Array (2D Array) ====>
+
+		
+		// <==== Three-Dimensional Array (3D Array) ====>
+
+
+        // <==== Dynamic Array (ArrayList) ====>
+
+	}
+
+}

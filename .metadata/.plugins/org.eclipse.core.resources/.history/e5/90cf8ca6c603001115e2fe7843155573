@@ -1,0 +1,56 @@
+
+public class BankAccount {
+	
+	// Fields (Attributes)
+    public String accountNumber;
+    public double balance;
+    public String accountHolderName;
+    static String bankName = "ABC Bank";
+    
+    public static String getBankName() {
+        return bankName;
+    }
+    
+	// Method to deposit money
+    public void deposit(double amount) {
+    	if (amount > 0) {
+    		balance += amount;
+    		System.out.println("Deposited: " + amount);
+    	} else {
+    		System.out.println("Invalid deposit amount.");
+    	}
+    }
+
+    // Method to withdraw money
+    public void withdraw(double amount) {
+    	if (amount > 0 && amount <= balance) {
+    		balance -= amount;
+    		System.out.println("Withdrawn: " + amount);
+    	} else {
+    		System.out.println("Invalid withdrawal amount or insufficient funds.");
+    	}
+    }
+
+    // Method to check the current balance
+    public void checkBalance() {
+    	System.out.println("Account Balance: " + balance);
+    }
+    
+    // CHAPTER - METHOD OVERLOADING
+
+    public void deposit(double amount, String message) {
+        balance += amount;
+        System.out.println(message);
+        System.out.println("Deposited: $" + amount);
+        System.out.println("New Balance: $" + balance);
+    }
+
+    // Overloaded method to deposit a check
+    public void deposit(String checkNumber, double amount) {
+        balance += amount;
+        System.out.println("Deposited check #" + checkNumber + " for $" + amount);
+        System.out.println("New Balance: $" + balance);
+    }
+    
+    
+}
